@@ -1,0 +1,24 @@
+```{r env_setup}
+
+library(odbc)
+library(shush)
+
+```
+
+```{r connect_to_oracle}
+dsn = config::get("oracle_dsn")
+up = shush::fetch("oracle")
+
+beans <- dbConnect(
+    odbc::odbc(),
+    .connection_string = paste(
+        paste0("DSN=", config::get("oracle_dsn"), ";"),
+        paste0("UID=", up$username, ";"),
+        paste0("PWD=", up$password)
+    )
+)
+
+df <- odbc::dbGetQuery(beans, 'select name from v$database')
+print(df)
+
+```

@@ -1,0 +1,3 @@
+default:
+  oracle: up-oracle-prod-sysdba
+  misura: general-development-key-misura-stage

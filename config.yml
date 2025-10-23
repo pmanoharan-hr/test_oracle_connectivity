@@ -1,0 +1,2 @@
+default:
+  oracle_dsn: "oracle-prod"
