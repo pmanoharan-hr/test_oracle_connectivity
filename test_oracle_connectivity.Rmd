@@ -6,6 +6,7 @@ library(shush)
 ```
 
 ```{r connect_to_oracle}
+shush::authenticate()
 dsn = config::get("oracle_dsn")
 up = shush::fetch("oracle")
 
